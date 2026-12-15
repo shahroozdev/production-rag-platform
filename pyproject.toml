@@ -4,9 +4,12 @@ version = "0.1.0"
 description = "A production-oriented multi-tenant RAG platform"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "celery[redis]>=5.7.0",
     "fastapi>=0.168.1",
     "pydantic-settings>=2.16.4",
+    "pymupdf>=2.2",
+    "python-docx>=1.2.0",
     "python-multipart>=0.0.34",
     "uvicorn[standard]>=0.57.0",
 ]
