@@ -1,0 +1,91 @@
+
+import pytest
+
+from app.services.chunking import chunk_text
+
+
+def test_empty_text_returns_no_chunks() -> None:
+    assert chunk_text("") == []
+    assert chunk_text("   \n\n  ") == []
+
+
+def test_short_text_returns_one_chunk() -> None:
+    text = "This is a short document."
+
+    chunks = chunk_text(text)
+
+    assert len(chunks) == 1
+    assert chunks[0].content == text
+    assert chunks[0].chunk_index == 0
+    assert chunks[0].start_char == 0
+    assert chunks[0].end_char == len(text)
+
+
+def test_multiple_paragraphs_are_split() -> None:
+    text = (
+        "A" * 40
+        + "\n\n"
+        + "B" * 40
+        + "\n\n"
+        + "C" * 40
+    )
+
+    chunks = chunk_text(
+        text,
+        chunk_size=90,
+        chunk_overlap=10,
+    )
+
+    assert len(chunks) > 1
+    assert all(len(chunk.content) <= 90 for chunk in chunks)
+
+
+def test_long_paragraph_is_split() -> None:
+    text = "A" * 250
+
+    chunks = chunk_text(
+        text,
+        chunk_size=100,
+        chunk_overlap=20,
+    )
+
+    assert len(chunks) == 4
+    assert all(len(chunk.content) <= 100 for chunk in chunks)
+    assert chunks[0].content == "A" * 100
+    assert chunks[1].content[:20] == "A" * 20
+
+
+def test_chunk_indexes_are_sequential() -> None:
+    text = "\n\n".join(["A" * 80, "B" * 80, "C" * 80])
+
+    chunks = chunk_text(
+        text,
+        chunk_size=100,
+        chunk_overlap=10,
+    )
+
+    assert [chunk.chunk_index for chunk in chunks] == list(
+        range(len(chunks))
+    )
+
+
+@pytest.mark.parametrize(
+    ("chunk_size", "chunk_overlap"),
+    [
+        (0, 0),
+        (-1, 0),
+        (100, 100),
+        (100, 101),
+        (100, -1),
+    ],
+)
+def test_invalid_chunk_configuration(
+    chunk_size: int,
+    chunk_overlap: int,
+) -> None:
+    with pytest.raises(ValueError):
+        chunk_text(
+            "Some sample text",
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap,
+        )
