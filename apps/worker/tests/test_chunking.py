@@ -49,7 +49,7 @@ def test_long_paragraph_is_split() -> None:
         chunk_overlap=20,
     )
 
-    assert len(chunks) == 4
+    assert len(chunks) == 3
     assert all(len(chunk.content) <= 100 for chunk in chunks)
     assert chunks[0].content == "A" * 100
     assert chunks[1].content[:20] == "A" * 20
@@ -89,3 +89,63 @@ def test_invalid_chunk_configuration(
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
         )
+
+def test_chunk_content_matches_original_source_offsets() -> None:
+    text = (
+        "First paragraph contains useful information.\n\n"
+        "Second paragraph contains additional information.\n\n"
+        "Third paragraph contains more information."
+    )
+
+    chunks = chunk_text(
+        text,
+        chunk_size=75,
+        chunk_overlap=15,
+    )
+
+    assert len(chunks) > 1
+
+    for chunk in chunks:
+        assert chunk.content == text[chunk.start_char:chunk.end_char]
+
+
+def test_long_paragraph_overlap_matches_source_positions() -> None:
+    text = "A" * 250
+
+    chunks = chunk_text(
+        text,
+        chunk_size=100,
+        chunk_overlap=20,
+    )
+
+    for previous, current in zip(chunks, chunks[1:]):
+        assert previous.end_char - current.start_char == 20
+        assert current.content == text[
+            current.start_char:current.end_char
+        ]
+
+
+def test_paragraph_chunks_preserve_source_positions() -> None:
+    text = "A" * 40 + "\n\n" + "B" * 40 + "\n\n" + "C" * 40
+
+    chunks = chunk_text(
+        text,
+        chunk_size=90,
+        chunk_overlap=10,
+    )
+
+    for chunk in chunks:
+        assert chunk.content == text[chunk.start_char:chunk.end_char]
+
+
+def test_chunk_offsets_are_within_source_boundaries() -> None:
+    text = "First paragraph.\n\nSecond paragraph.\n\nThird paragraph."
+
+    chunks = chunk_text(
+        text,
+        chunk_size=25,
+        chunk_overlap=5,
+    )
+
+    for chunk in chunks:
+        assert 0 <= chunk.start_char < chunk.end_char <= len(text)

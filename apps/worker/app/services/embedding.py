@@ -28,7 +28,7 @@ def get_embedding_model() -> SentenceTransformer:
 
     model.max_seq_length = MAX_SEQUENCE_LENGTH
 
-    dimension = model.get_sentence_embedding_dimension()
+    dimension = model.get_embedding_dimension()
 
     if dimension != EMBEDDING_DIMENSION:
         raise RuntimeError(

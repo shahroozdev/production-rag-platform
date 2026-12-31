@@ -1,0 +1,281 @@
+[
+  {
+    "id": "rag-001",
+    "question": "What is Retrieval-Augmented Generation (RAG)?",
+    "expected_answer": "RAG combines information retrieval with large language models. It retrieves relevant external information and provides it as context to generate grounded answers.",
+    "relevant_chunk_ids": [
+      "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37"
+    ],
+    "category": "definition"
+  },
+  {
+    "id": "rag-002",
+    "question": "What happens during document ingestion?",
+    "expected_answer": "A document is uploaded, its text is extracted and normalized, divided into overlapping chunks, embedded, and stored in a vector database.",
+    "relevant_chunk_ids": [
+      "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37",
+      "b4507bb0-9186-4d37-9e54-8c7edeeb6661"
+    ],
+    "category": "process"
+  },
+  {
+    "id": "rag-003",
+    "question": "Why are embeddings used in RAG?",
+    "expected_answer": "Embeddings represent text as numerical vectors, allowing the system to find semantically similar content.",
+    "relevant_chunk_ids": [
+      "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37",
+      "2daf1cb6-34ed-4ade-8cb8-10742cabd3da",
+      "8b59552a-6e47-40f9-b436-3be224e2d6cf"
+    ],
+    "category": "concept"
+  },
+  {
+    "id": "rag-004",
+    "question": "How does the system retrieve semantically similar content?",
+    "expected_answer": "It generates an embedding for the query and searches for document chunks with similar embeddings.",
+    "relevant_chunk_ids": [
+      "2daf1cb6-34ed-4ade-8cb8-10742cabd3da",
+      "6035b675-065e-479b-9c86-db1a2fca5c72",
+      "bda6880c-25dd-4719-933b-f82427d5e01f"
+    ],
+    "category": "retrieval"
+  },
+  {
+    "id": "rag-005",
+    "question": "What is multi-tenancy?",
+    "expected_answer": "Multi-tenancy allows multiple organizations to use one application while keeping their data logically isolated.",
+    "relevant_chunk_ids": [
+      "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-006",
+    "question": "How does RAG differ from fine-tuning?",
+    "expected_answer": "RAG provides external information at query time, while fine-tuning modifies a model's learned behavior using additional training examples.",
+    "relevant_chunk_ids": [
+      "7c6074ab-840a-48be-95cc-3c660d2e67d3"
+    ],
+    "category": "comparison"
+  },
+  {
+    "id": "rag-007",
+    "question": "What are the main components of a RAG system?",
+    "expected_answer": "A typical RAG system contains a document store, parser, chunking service, embedding model, vector database, retriever, and language model.",
+    "relevant_chunk_ids": [
+      "cf5bd7d9-af9c-4ed7-98e0-c70a968a724a",
+      "8b59552a-6e47-40f9-b436-3be224e2d6cf"
+    ],
+    "category": "concept"
+  },
+  {
+    "id": "rag-008",
+    "question": "What are the steps in the RAG ingestion workflow?",
+    "expected_answer": "The application uploads and validates a document, stores it, extracts and normalizes text, creates overlapping chunks, generates embeddings, and persists the results.",
+    "relevant_chunk_ids": [
+      "b4507bb0-9186-4d37-9e54-8c7edeeb6661"
+    ],
+    "category": "process"
+  },
+  {
+    "id": "rag-009",
+    "question": "What happens during the RAG query workflow?",
+    "expected_answer": "The system embeds the user's question, retrieves relevant chunks, assembles context, generates an answer, and returns it with source citations.",
+    "relevant_chunk_ids": [
+      "b4507bb0-9186-4d37-9e54-8c7edeeb6661"
+    ],
+    "category": "process"
+  },
+  {
+    "id": "rag-010",
+    "question": "What are common engineering challenges in production RAG systems?",
+    "expected_answer": "Challenges include poor extraction, bad chunk boundaries, low-quality embeddings, irrelevant retrieval, tenant isolation failures, incorrect citations, and increasing storage and query costs.",
+    "relevant_chunk_ids": [
+      "d6cfc1be-a9cf-4c8f-902a-033b45c4e406"
+    ],
+    "category": "reasoning"
+  },
+  {
+    "id": "rag-011",
+    "question": "What should an application validate before processing an uploaded document?",
+    "expected_answer": "It should validate the extension, MIME type, file size, empty-file condition, supported format, and the user's permission to upload into the knowledge base.",
+    "relevant_chunk_ids": [
+      "e124dece-ea77-4109-be75-8e8159b124ac"
+    ],
+    "category": "process"
+  },
+  {
+    "id": "rag-012",
+    "question": "Why should original documents be stored in object storage instead of directly in a relational database?",
+    "expected_answer": "Original files belong in object storage. The relational database should retain metadata such as document ID, organization ID, storage path, MIME type, size, and processing status.",
+    "relevant_chunk_ids": [
+      "35a11c83-5860-4e76-968c-b153f5f158ff"
+    ],
+    "category": "architecture"
+  },
+  {
+    "id": "rag-013",
+    "question": "What normalization operations can prepare extracted document text for processing?",
+    "expected_answer": "Normalization can remove unnecessary whitespace, normalize line endings, remove repeated empty lines, and preserve useful headings and paragraph boundaries.",
+    "relevant_chunk_ids": [
+      "4ec1a56c-6696-47b1-922b-3e227a99953d"
+    ],
+    "category": "process"
+  },
+  {
+    "id": "rag-014",
+    "question": "How do chunk size and chunk overlap affect document chunking?",
+    "expected_answer": "Chunk size controls the approximate amount of text in each chunk. Overlap preserves shared context between neighboring chunks and reduces the chance of separating related information.",
+    "relevant_chunk_ids": [
+      "494ab383-2f0f-440f-bd0e-1e4db6b488f0"
+    ],
+    "category": "concept"
+  },
+  {
+    "id": "rag-015",
+    "question": "How can a background ingestion pipeline avoid duplicate chunks when a document is processed repeatedly?",
+    "expected_answer": "It can enforce a unique constraint on document ID and chunk index and use upserts, alongside retry handling and stale-chunk cleanup.",
+    "relevant_chunk_ids": [
+      "e04c8e87-a51f-4a3d-9f5b-594947124acd"
+    ],
+    "category": "reasoning"
+  },
+  {
+    "id": "rag-016",
+    "question": "How does vector search find relevant document chunks?",
+    "expected_answer": "It converts the query into an embedding and compares it with stored document embeddings to return the closest matching chunks.",
+    "relevant_chunk_ids": [
+      "6035b675-065e-479b-9c86-db1a2fca5c72"
+    ],
+    "category": "retrieval"
+  },
+  {
+    "id": "rag-017",
+    "question": "Why is keyword search useful for exact technical terms?",
+    "expected_answer": "Keyword search matches terms in document content and is particularly useful for exact technical terms, product names, identifiers, and error messages.",
+    "relevant_chunk_ids": [
+      "8118016c-823b-40e1-8ea3-398e0ba741d8"
+    ],
+    "category": "retrieval"
+  },
+  {
+    "id": "rag-018",
+    "question": "How does hybrid retrieval combine vector and keyword search?",
+    "expected_answer": "It runs both searches, collects their candidate chunks, merges duplicate IDs, combines rankings using a fusion algorithm, and returns the highest-ranked results.",
+    "relevant_chunk_ids": [
+      "45834aa7-0ed1-46c7-aa82-02e70354f811"
+    ],
+    "category": "retrieval"
+  },
+  {
+    "id": "rag-019",
+    "question": "How does Reciprocal Rank Fusion combine search rankings?",
+    "expected_answer": "RRF adds a contribution of 1 divided by k plus the result rank for each ranked list. A chunk appearing near the top of multiple lists receives a higher combined score.",
+    "relevant_chunk_ids": [
+      "8aac4256-81d3-4f99-8d16-97e0f7d42752",
+      "45834aa7-0ed1-46c7-aa82-02e70354f811"
+    ],
+    "category": "concept"
+  },
+  {
+    "id": "rag-020",
+    "question": "Why must retrieval apply organization filters before returning results?",
+    "expected_answer": "Organization filtering prevents one tenant from retrieving chunks belonging to another organization and should be enforced in the database query or trusted backend.",
+    "relevant_chunk_ids": [
+      "d6b7fca8-4f6d-4516-8785-e84cac541e2d"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-021",
+    "question": "How does a shared-table multi-tenant database associate records with organizations?",
+    "expected_answer": "Tenant-owned records contain an organization_id column that associates each record with its organization.",
+    "relevant_chunk_ids": [
+      "531e7412-53e4-4cd3-97bd-7de076bedbaf"
+    ],
+    "category": "architecture"
+  },
+  {
+    "id": "rag-022",
+    "question": "What role does PostgreSQL Row-Level Security play in a multi-tenant application?",
+    "expected_answer": "RLS policies determine which rows a database role can read, insert, update, or delete. Membership-checking policies can restrict access to organization members.",
+    "relevant_chunk_ids": [
+      "ec516f2f-a775-4107-91a1-6e0be1110549"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-023",
+    "question": "What is the difference between authentication and authorization?",
+    "expected_answer": "Authentication verifies a user's identity, while authorization determines what that authenticated user is allowed to do.",
+    "relevant_chunk_ids": [
+      "486fbaf7-534e-4ab4-850d-6e6140267a88"
+    ],
+    "category": "concept"
+  },
+  {
+    "id": "rag-024",
+    "question": "Why must Supabase service-role credentials never be exposed to frontend applications?",
+    "expected_answer": "Service-role credentials provide privileged backend access and can bypass RLS. They must be stored in protected backend environment variables and used only by trusted server-side services.",
+    "relevant_chunk_ids": [
+      "651c3f03-bf3c-481b-9a6f-9f4bcbad2dea"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-025",
+    "question": "What checks should a background worker perform before processing a document?",
+    "expected_answer": "It should load the document record, verify its organization and knowledge base, validate its processing state, download from a trusted storage path, and persist using the verified organization ID.",
+    "relevant_chunk_ids": [
+      "e1967725-a9ff-4e9f-bc3a-a59648a3a301"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-026",
+    "question": "How should a RAG system defend against prompt injection in retrieved documents?",
+    "expected_answer": "It should treat retrieved content as untrusted reference material, separate system instructions from retrieved context, restrict tool access, validate arguments, and require approval for sensitive actions.",
+    "relevant_chunk_ids": [
+      "a7086f6b-977d-474f-a1a6-67d0628edfc2"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "rag-027",
+    "question": "What information should an evaluation dataset contain?",
+    "expected_answer": "It can contain a question ID, user question, expected answer, relevant document or chunk IDs, question category, and optional difficulty level.",
+    "relevant_chunk_ids": [
+      "a404cb8b-524b-4672-9f89-e1d7a5070924"
+    ],
+    "category": "evaluation"
+  },
+  {
+    "id": "rag-028",
+    "question": "What is the difference between Precision@K and Recall@K?",
+    "expected_answer": "Precision@K measures the proportion of the top K results that are relevant. Recall@K measures the proportion of all known relevant chunks found in the top K results.",
+    "relevant_chunk_ids": [
+      "74bc2ef7-9097-4d70-9936-204b50d150bd",
+      "cd3f3659-b34f-4e16-8af9-97367423c56a"
+    ],
+    "category": "comparison"
+  },
+  {
+    "id": "rag-029",
+    "question": "How does Mean Reciprocal Rank measure retrieval quality?",
+    "expected_answer": "MRR averages the reciprocal rank of the first relevant result across evaluation questions. Higher MRR means relevant results tend to appear closer to the top.",
+    "relevant_chunk_ids": [
+      "cd3f3659-b34f-4e16-8af9-97367423c56a"
+    ],
+    "category": "evaluation"
+  },
+  {
+    "id": "rag-030",
+    "question": "How should vector, keyword, and hybrid retrieval approaches be compared?",
+    "expected_answer": "They should be evaluated on the same questions, relevance labels, and top K settings so their retrieval quality can be compared consistently.",
+    "relevant_chunk_ids": [
+      "857f787b-7ae7-4611-b965-c5324b2b7216",
+      "45834aa7-0ed1-46c7-aa82-02e70354f811"
+    ],
+    "category": "comparison"
+  }
+]

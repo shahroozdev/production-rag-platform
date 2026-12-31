@@ -30,12 +30,13 @@ def split_into_paragraphs(text: str) -> list[tuple[str, int, int]]:
     return paragraphs
 
 
+
 def chunk_text(
     text: str,
     chunk_size: int = 1000,
     chunk_overlap: int = 150,
 ) -> list[Chunk]:
-    """Split text into overlapping, paragraph-aware chunks."""
+    """Split text into overlapping chunks with accurate source offsets."""
 
     if not text or not text.strip():
         return []
@@ -51,74 +52,80 @@ def chunk_text(
     paragraphs = split_into_paragraphs(text)
     chunks: list[Chunk] = []
 
-    current_parts: list[str] = []
     current_start: int | None = None
     current_end: int | None = None
 
     def save_chunk() -> None:
-        nonlocal current_parts, current_start, current_end
+        nonlocal current_start, current_end
 
-        if not current_parts or current_start is None or current_end is None:
+        if current_start is None or current_end is None:
             return
 
-        chunks.append(
-            Chunk(
-                content="\n\n".join(current_parts),
-                chunk_index=len(chunks),
-                start_char=current_start,
-                end_char=current_end,
-            )
-        )
+        content = text[current_start:current_end]
 
-        current_parts = []
+        if content.strip():
+            chunks.append(
+                Chunk(
+                    content=content,
+                    chunk_index=len(chunks),
+                    start_char=current_start,
+                    end_char=current_end,
+                )
+            )
+
         current_start = None
         current_end = None
 
     for paragraph, start, end in paragraphs:
 
+        # Split paragraphs that exceed the maximum chunk size.
+
         if len(paragraph) > chunk_size:
             save_chunk()
 
             step = chunk_size - chunk_overlap
+            offset = 0
 
-            for offset in range(0, len(paragraph), step):
-                piece = paragraph[offset:offset + chunk_size]
+            while offset < len(paragraph):
+                piece_start = start + offset
+                piece_end = min(piece_start + chunk_size, end)
 
                 chunks.append(
                     Chunk(
-                        content=piece,
+                        content=text[piece_start:piece_end],
                         chunk_index=len(chunks),
-                        start_char=start + offset,
-                        end_char=start + offset + len(piece),
+                        start_char=piece_start,
+                        end_char=piece_end,
                     )
                 )
 
+                if piece_end >= end:
+                    break
+
+                offset += step
+
             continue
 
-        candidate = "\n\n".join(current_parts + [paragraph])
-
-        if len(candidate) > chunk_size and current_parts:
-            save_chunk()
-
-            previous = chunks[-1]
-            overlap = (
-                previous.content[-chunk_overlap:]
-                if chunk_overlap
-                else ""
-            )
-
-            if overlap:
-                current_parts = [overlap]
-                current_start = max(
-                    0,
-                    previous.end_char - len(overlap),
-                )
-                current_end = previous.end_char
 
         if current_start is None:
             current_start = start
+            current_end = end
+            continue
 
-        current_parts.append(paragraph)
+        # Check the actual source span, including paragraph separators.
+        if end - current_start > chunk_size:
+            previous_end = current_end
+            save_chunk()
+
+            # Preserve overlap from the previous source text.
+            overlap_start = max(0, previous_end - chunk_overlap)
+
+            # Keep overlap only if the next paragraph still fits.
+            if end - overlap_start <= chunk_size:
+                current_start = overlap_start
+            else:
+                current_start = start
+
         current_end = end
 
     save_chunk()
