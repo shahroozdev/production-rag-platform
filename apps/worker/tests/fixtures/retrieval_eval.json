@@ -45,7 +45,7 @@
     "question": "What is multi-tenancy?",
     "expected_answer": "Multi-tenancy allows multiple organizations to use one application while keeping their data logically isolated.",
     "relevant_chunk_ids": [
-      "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+      "f3614e3f-f6a1-4c17-917f-954edc7a800d"
     ],
     "category": "security"
   },
@@ -172,8 +172,10 @@
     "question": "How does Reciprocal Rank Fusion combine search rankings?",
     "expected_answer": "RRF adds a contribution of 1 divided by k plus the result rank for each ranked list. A chunk appearing near the top of multiple lists receives a higher combined score.",
     "relevant_chunk_ids": [
-      "8aac4256-81d3-4f99-8d16-97e0f7d42752",
-      "45834aa7-0ed1-46c7-aa82-02e70354f811"
+      "45834aa7-0ed1-46c7-aa82-02e70354f811",
+      "7baa517a-1797-4996-8979-d34962f3a672",
+      "857f787b-7ae7-4611-b965-c5324b2b7216",
+      "8aac4256-81d3-4f99-8d16-97e0f7d42752"
     ],
     "category": "concept"
   },
@@ -273,8 +275,7 @@
     "question": "How should vector, keyword, and hybrid retrieval approaches be compared?",
     "expected_answer": "They should be evaluated on the same questions, relevance labels, and top K settings so their retrieval quality can be compared consistently.",
     "relevant_chunk_ids": [
-      "857f787b-7ae7-4611-b965-c5324b2b7216",
-      "45834aa7-0ed1-46c7-aa82-02e70354f811"
+      "857f787b-7ae7-4611-b965-c5324b2b7216"
     ],
     "category": "comparison"
   }

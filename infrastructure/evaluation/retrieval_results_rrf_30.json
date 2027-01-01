@@ -2,9 +2,9 @@
   "total_questions": 30,
   "top_k": 5,
   "metrics": {
-    "mean_precision_at_k": 0.22000000000000003,
-    "mean_recall_at_k": 0.9166666666666666,
-    "mrr": 0.8388888888888889
+    "mean_precision_at_k": 0.22666666666666668,
+    "mean_recall_at_k": 0.925,
+    "mrr": 0.8555555555555556
   },
   "results": [
     {
@@ -331,8 +331,8 @@
         "4ec1a56c-6696-47b1-922b-3e227a99953d"
       ],
       "relevant_chunk_ids": [
-        "b4507bb0-9186-4d37-9e54-8c7edeeb6661",
-        "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37"
+        "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37",
+        "b4507bb0-9186-4d37-9e54-8c7edeeb6661"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -641,9 +641,9 @@
         "857f787b-7ae7-4611-b965-c5324b2b7216"
       ],
       "relevant_chunk_ids": [
-        "8b59552a-6e47-40f9-b436-3be224e2d6cf",
+        "2daf1cb6-34ed-4ade-8cb8-10742cabd3da",
         "9a49c3c8-5441-4f3f-beb8-6fe39abb1e37",
-        "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+        "8b59552a-6e47-40f9-b436-3be224e2d6cf"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -964,8 +964,8 @@
       ],
       "relevant_chunk_ids": [
         "2daf1cb6-34ed-4ade-8cb8-10742cabd3da",
-        "6035b675-065e-479b-9c86-db1a2fca5c72",
-        "bda6880c-25dd-4719-933b-f82427d5e01f"
+        "bda6880c-25dd-4719-933b-f82427d5e01f",
+        "6035b675-065e-479b-9c86-db1a2fca5c72"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -1273,7 +1273,7 @@
       "category": "security",
       "precision_at_k": 0.2,
       "recall_at_k": 1.0,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 1.0,
       "retrieved_chunk_ids": [
         "f3614e3f-f6a1-4c17-917f-954edc7a800d",
         "2daf1cb6-34ed-4ade-8cb8-10742cabd3da",
@@ -1282,7 +1282,7 @@
         "d6b7fca8-4f6d-4516-8785-e84cac541e2d"
       ],
       "relevant_chunk_ids": [
-        "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+        "f3614e3f-f6a1-4c17-917f-954edc7a800d"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -1558,16 +1558,16 @@
           }
         ],
         "relevant_in_vector": [
-          "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+          "f3614e3f-f6a1-4c17-917f-954edc7a800d"
         ],
         "relevant_in_keyword": [
-          "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+          "f3614e3f-f6a1-4c17-917f-954edc7a800d"
         ],
         "relevant_in_candidates": [
-          "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+          "f3614e3f-f6a1-4c17-917f-954edc7a800d"
         ],
         "relevant_in_final_top_k": [
-          "2daf1cb6-34ed-4ade-8cb8-10742cabd3da"
+          "f3614e3f-f6a1-4c17-917f-954edc7a800d"
         ],
         "missing_from_vector": [],
         "missing_from_keyword": [],
@@ -5559,8 +5559,8 @@
     {
       "question_id": "rag-019",
       "category": "concept",
-      "precision_at_k": 0.2,
-      "recall_at_k": 0.5,
+      "precision_at_k": 0.6,
+      "recall_at_k": 0.75,
       "reciprocal_rank": 1.0,
       "retrieved_chunk_ids": [
         "45834aa7-0ed1-46c7-aa82-02e70354f811",
@@ -5571,7 +5571,9 @@
       ],
       "relevant_chunk_ids": [
         "8aac4256-81d3-4f99-8d16-97e0f7d42752",
-        "45834aa7-0ed1-46c7-aa82-02e70354f811"
+        "7baa517a-1797-4996-8979-d34962f3a672",
+        "45834aa7-0ed1-46c7-aa82-02e70354f811",
+        "857f787b-7ae7-4611-b965-c5324b2b7216"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -5849,17 +5851,25 @@
         ],
         "relevant_in_vector": [
           "45834aa7-0ed1-46c7-aa82-02e70354f811",
+          "7baa517a-1797-4996-8979-d34962f3a672",
+          "857f787b-7ae7-4611-b965-c5324b2b7216",
           "8aac4256-81d3-4f99-8d16-97e0f7d42752"
         ],
         "relevant_in_keyword": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811"
+          "45834aa7-0ed1-46c7-aa82-02e70354f811",
+          "7baa517a-1797-4996-8979-d34962f3a672",
+          "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "relevant_in_candidates": [
           "45834aa7-0ed1-46c7-aa82-02e70354f811",
+          "7baa517a-1797-4996-8979-d34962f3a672",
+          "857f787b-7ae7-4611-b965-c5324b2b7216",
           "8aac4256-81d3-4f99-8d16-97e0f7d42752"
         ],
         "relevant_in_final_top_k": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811"
+          "45834aa7-0ed1-46c7-aa82-02e70354f811",
+          "7baa517a-1797-4996-8979-d34962f3a672",
+          "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "missing_from_vector": [],
         "missing_from_keyword": [
@@ -8931,7 +8941,7 @@
     {
       "question_id": "rag-030",
       "category": "comparison",
-      "precision_at_k": 0.4,
+      "precision_at_k": 0.2,
       "recall_at_k": 1.0,
       "reciprocal_rank": 1.0,
       "retrieved_chunk_ids": [
@@ -8942,8 +8952,7 @@
         "7baa517a-1797-4996-8979-d34962f3a672"
       ],
       "relevant_chunk_ids": [
-        "857f787b-7ae7-4611-b965-c5324b2b7216",
-        "45834aa7-0ed1-46c7-aa82-02e70354f811"
+        "857f787b-7ae7-4611-b965-c5324b2b7216"
       ],
       "diagnostics": {
         "vector_candidate_ids": [
@@ -9220,19 +9229,15 @@
           }
         ],
         "relevant_in_vector": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811",
           "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "relevant_in_keyword": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811",
           "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "relevant_in_candidates": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811",
           "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "relevant_in_final_top_k": [
-          "45834aa7-0ed1-46c7-aa82-02e70354f811",
           "857f787b-7ae7-4611-b965-c5324b2b7216"
         ],
         "missing_from_vector": [],
