@@ -31,49 +31,63 @@ ORGANIZATION_ID = "d6305c18-2190-45b2-b4ab-18dccaf8a0c3"
 KNOWLEDGE_BASE_ID = "6c87c004-6272-4e65-97b7-3e64adec018a"
 
 TOP_K = 5
+RRF_VALUES = [10, 30, 60]
+CANDIDATE_K = 20
+
+RETRIEVAL_CONFIG = {
+    "rrf_k": 60,
+    "candidate_k": CANDIDATE_K,
+}
 
 def retrieval_fn(
     query: str,
     organization_id: str,
     knowledge_base_id: str | None = None,
     top_k: int = TOP_K,
-    rrf_k: int = 60,
 ) -> dict:
     return diagnose_hybrid_search(
         query=query,
         organization_id=organization_id,
         knowledge_base_id=knowledge_base_id,
         top_k=top_k,
-        rrf_k=rrf_k,
-        candidate_k=20,
+        **RETRIEVAL_CONFIG,
     )
-
+    
 def main() -> None:
     dataset = load_evaluation_dataset(DATASET_PATH)
 
-    results = evaluate_dataset(
-        dataset=dataset,
-        retrieval_fn=retrieval_fn,
-        organization_id=ORGANIZATION_ID,
-        knowledge_base_id=KNOWLEDGE_BASE_ID,
-        top_k=TOP_K,
-    )
+    for rrf_value in RRF_VALUES:
+        retrieval_config = {
+            "rrf_k": rrf_value,
+            "candidate_k": CANDIDATE_K,
+        }
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(
-        json.dumps(results, indent=2),
-        encoding="utf-8",
-    )
+        results = evaluate_dataset(
+            dataset=dataset,
+            retrieval_fn=diagnose_hybrid_search,
+            organization_id=ORGANIZATION_ID,
+            knowledge_base_id=KNOWLEDGE_BASE_ID,
+            top_k=TOP_K,
+            retrieval_kwargs=retrieval_config,
+        )
 
-    print("\n========== RETRIEVAL EVALUATION ==========")
-    print(f"Questions evaluated: {results['total_questions']}")
-    print(f"Top K: {results['top_k']}")
+        output_path = (
+            OUTPUT_PATH.parent / f"retrieval_results_rrf_{rrf_value}.json"
+        )
 
-    for metric, score in results["metrics"].items():
-        print(f"{metric}: {score:.4f}")
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(results, indent=2),
+            encoding="utf-8",
+        )
 
-    print(f"\nDetailed results saved to: {OUTPUT_PATH}")
+        print(f"\n========== RRF K = {rrf_value} ==========")
+        print(f"Questions evaluated: {results['total_questions']}")
 
+        for metric, score in results["metrics"].items():
+            print(f"{metric}: {score:.4f}")
+
+        print(f"Results saved to: {output_path}")
 
 if __name__ == "__main__":
     main()

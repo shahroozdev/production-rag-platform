@@ -29,7 +29,99 @@ def split_into_paragraphs(text: str) -> list[tuple[str, int, int]]:
 
     return paragraphs
 
+def split_long_paragraph(
+    paragraph: str,
+    chunk_size: int,
+    chunk_overlap: int,
+) -> list[tuple[int, int]]:
+    """Split long paragraphs at sentence boundaries with best-effort overlap."""
 
+    sentence_matches = list(
+        re.finditer(r".+?(?:[.!?]+(?=\s|$)|$)", paragraph, re.DOTALL)
+    )
+
+    sentences = []
+
+    for match in sentence_matches:
+        sentence_start = match.start()
+        sentence_end = match.end()
+
+        while (
+            sentence_start < sentence_end
+            and paragraph[sentence_start].isspace()
+        ):
+            sentence_start += 1
+
+        while (
+            sentence_end > sentence_start
+            and paragraph[sentence_end - 1].isspace()
+        ):
+            sentence_end -= 1
+
+        if sentence_start < sentence_end:
+            sentences.append((sentence_start, sentence_end))
+
+    # No sentence boundaries: use the original character-based strategy.
+    if len(sentences) <= 1:
+        step = chunk_size - chunk_overlap
+        ranges = []
+        position = 0
+
+        while position < len(paragraph):
+            end = min(position + chunk_size, len(paragraph))
+            ranges.append((position, end))
+
+            if end >= len(paragraph):
+                break
+
+            position += step
+
+        return ranges
+
+    ranges = []
+    current_sentences = []
+
+    for sentence_start, sentence_end in sentences:
+        if not current_sentences:
+            current_sentences.append((sentence_start, sentence_end))
+            continue
+
+        current_start = current_sentences[0][0]
+
+        if sentence_end - current_start <= chunk_size:
+            current_sentences.append((sentence_start, sentence_end))
+            continue
+
+        ranges.append(
+            (current_sentences[0][0], current_sentences[-1][1])
+        )
+
+        # Find the previous complete sentences to carry forward.
+        overlap_sentences = []
+
+        if chunk_overlap > 0:
+            for previous_sentence in reversed(current_sentences):
+                candidate_start = previous_sentence[0]
+
+                if sentence_end - candidate_start > chunk_size:
+                    break
+
+                overlap_sentences.insert(0, previous_sentence)
+
+                if sentence_end - candidate_start >= chunk_overlap:
+                    break
+
+        current_sentences = overlap_sentences
+
+        # Start a new chunk with the next sentence.
+        current_sentences.append((sentence_start, sentence_end))
+
+    if current_sentences:
+        ranges.append(
+            (current_sentences[0][0], current_sentences[-1][1])
+        )
+
+    return ranges
 
 def chunk_text(
     text: str,
@@ -83,12 +175,15 @@ def chunk_text(
         if len(paragraph) > chunk_size:
             save_chunk()
 
-            step = chunk_size - chunk_overlap
-            offset = 0
+            ranges = split_long_paragraph(
+                paragraph=paragraph,
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap,
+            )
 
-            while offset < len(paragraph):
-                piece_start = start + offset
-                piece_end = min(piece_start + chunk_size, end)
+            for relative_start, relative_end in ranges:
+                piece_start = start + relative_start
+                piece_end = start + relative_end
 
                 chunks.append(
                     Chunk(
@@ -99,13 +194,7 @@ def chunk_text(
                     )
                 )
 
-                if piece_end >= end:
-                    break
-
-                offset += step
-
             continue
-
 
         if current_start is None:
             current_start = start

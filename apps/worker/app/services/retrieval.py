@@ -129,6 +129,8 @@ def diagnose_hybrid_search(
         knowledge_base_id=knowledge_base_id,
         top_k=candidate_k,
     )
+    print("\nVECTOR RESULT SAMPLE:")
+    print(vector_results[0] if vector_results else "No vector results")
 
     keyword_results = search_keyword_chunks(
         query=query,

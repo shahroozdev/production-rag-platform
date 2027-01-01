@@ -47,6 +47,7 @@ def evaluate_dataset(
     organization_id: str,
     knowledge_base_id: str | None = None,
     top_k: int = 5,
+    retrieval_kwargs: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate retrieval quality and diagnose candidate-stage misses."""
 
@@ -64,6 +65,7 @@ def evaluate_dataset(
             organization_id=organization_id,
             knowledge_base_id=knowledge_base_id,
             top_k=top_k,
+            **(retrieval_kwargs or {}),
         )
 
         vector_results = diagnostic_results["vector_results"]
@@ -100,6 +102,14 @@ def evaluate_dataset(
             "diagnostics": {
                 "vector_candidate_ids": [
                     chunk["id"] for chunk in vector_results
+                ],
+                "vector_candidate_details": [
+                    {
+                        "chunk_id": chunk["id"],
+                        "vector_rank": rank,
+                        "similarity": chunk.get("similarity"),
+                    }
+                    for rank, chunk in enumerate(vector_results, start=1)
                 ],
                 "keyword_candidate_ids": [
                     chunk["id"] for chunk in keyword_results

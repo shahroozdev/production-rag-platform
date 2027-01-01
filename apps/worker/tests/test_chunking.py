@@ -149,3 +149,43 @@ def test_chunk_offsets_are_within_source_boundaries() -> None:
 
     for chunk in chunks:
         assert 0 <= chunk.start_char < chunk.end_char <= len(text)
+
+def test_long_paragraph_preserves_sentence_boundaries() -> None:
+    text = (
+        "First sentence ends here. "
+        "Second sentence ends here. "
+        "Third sentence ends here."
+    )
+
+    chunks = chunk_text(
+        text,
+        chunk_size=30,
+        chunk_overlap=0,
+    )
+
+    assert len(chunks) == 3
+
+    assert chunks[0].content == "First sentence ends here."
+    assert chunks[1].content == "Second sentence ends here."
+    assert chunks[2].content == "Third sentence ends here."
+    
+def test_sentence_chunks_preserve_overlap() -> None:
+    text = (
+        "First sentence ends here. "
+        "Second sentence ends here. "
+        "Third sentence ends here. "
+        "Fourth sentence ends here."
+    )
+
+    chunks = chunk_text(
+        text,
+        chunk_size=55,
+        chunk_overlap=25,
+    )
+
+    assert len(chunks) > 1
+
+    for previous, current in zip(chunks, chunks[1:]):
+        overlap = previous.end_char - current.start_char
+
+        assert overlap >= 0
