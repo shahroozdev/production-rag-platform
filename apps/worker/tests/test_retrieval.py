@@ -1,8 +1,11 @@
 
 from unittest.mock import patch
 
-from app.services.retrieval import hybrid_search_chunks
-
+from app.services.retrieval import (
+    expand_keyword_query,
+    hybrid_search_chunks,
+    search_keyword_chunks,
+)
 
 def make_chunk(chunk_id: str, chunk_index: int) -> dict:
     return {
@@ -138,3 +141,59 @@ def test_diagnostic_search_rejects_candidate_depth_smaller_than_top_k():
         assert "candidate_k" in str(exc)
     else:
         raise AssertionError("Expected ValueError")
+    
+@patch("app.services.retrieval.get_supabase_client")
+def test_keyword_search_calls_supabase_rpc(mock_get_client):
+    mock_client = mock_get_client.return_value
+    mock_response = mock_client.rpc.return_value.execute.return_value
+    mock_response.data = [
+        make_chunk("chunk-a", 0),
+    ]
+
+    results = search_keyword_chunks(
+        query="Reciprocal Rank Fusion",
+        organization_id="org-1",
+        knowledge_base_id="kb-1",
+        top_k=10,
+    )
+
+    assert len(results) == 1
+    assert results[0]["id"] == "chunk-a"
+
+    mock_client.rpc.assert_called_once_with(
+        "search_document_chunks",
+        {
+            "search_query": "Reciprocal Rank Fusion OR RRF",
+            "match_count": 10,
+            "filter_organization_id": "org-1",
+            "filter_knowledge_base_id": "kb-1",
+        },
+    )
+    
+def test_expand_keyword_query_expands_rrf_acronym():
+    result = expand_keyword_query(
+        "Why does RRF combine rankings?"
+    )
+
+    assert result == (
+        "Why does RRF combine rankings? OR Reciprocal Rank Fusion"
+    )
+
+
+def test_expand_keyword_query_expands_full_term():
+    result = expand_keyword_query(
+        "How does Reciprocal Rank Fusion work?"
+    )
+
+    assert result == (
+        "How does Reciprocal Rank Fusion work? OR RRF"
+    )
+
+
+def test_expand_keyword_query_preserves_unrelated_query():
+    query = "What is an embedding model?"
+
+    assert expand_keyword_query(query) == query
+    
+    
+    

@@ -63,7 +63,7 @@ def search_keyword_chunks(
     response = client.rpc(
         "search_document_chunks",
         {
-            "search_query": query,
+            "search_query": expand_keyword_query(query),
             "match_count": top_k,
             "filter_organization_id": organization_id,
             "filter_knowledge_base_id": knowledge_base_id,
@@ -72,6 +72,19 @@ def search_keyword_chunks(
 
     return response.data or []
 
+def expand_keyword_query(query: str) -> str:
+    """Expand known RAG acronyms and terminology for keyword retrieval."""
+
+    normalized_query = query.lower()
+
+    if "rrf" in normalized_query:
+        if "reciprocal rank fusion" not in normalized_query:
+            return f"{query} OR Reciprocal Rank Fusion"
+
+    elif "reciprocal rank fusion" in normalized_query:
+        return f"{query} OR RRF"
+
+    return query
 
 def hybrid_search_chunks(
     query: str,
